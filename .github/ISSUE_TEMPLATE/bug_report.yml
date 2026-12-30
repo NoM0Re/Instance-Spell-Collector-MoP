@@ -1,0 +1,126 @@
+name: "Bug Report"
+description: Create a report to help us improve
+labels: ["🐛 Bug"]
+body:
+  - type: checkboxes
+    attributes:
+      label: Is there an existing issue for this?
+      description: Please [search for existing issues](https://github.com/NoM0Re/Instance-Spell-Collector-MoP/issues) to see if an open or closed one already exists for the bug you encountered. A completed fix may not yet be included in a stable release.
+      options:
+        - label: I have searched the existing open and closed issues.
+          required: true
+
+  - type: textarea
+    attributes:
+      label: Description
+      description: What did you expect to happen and what happened instead?
+    validations:
+      required: true
+
+  - type: input
+    attributes:
+      label: Instance Spell Collector Version
+      description: Check the collector title bar or the `## Version:` field in `!InstanceSpellCollector.toc`.
+      placeholder: "Instance Spell Collector r20"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: World of Warcraft Language
+      description: In which language do you play World of Warcraft?
+      options:
+        - enGB/enUS
+        - deDE
+        - frFR
+        - itIT
+        - esES
+        - esMX
+        - koKR
+        - ptBR
+        - ruRU
+        - zhCN
+        - zhTW
+    validations:
+      required: true
+
+  - type: input
+    id: server
+    attributes:
+      label: Server and realm
+      description: On which server and realm are you playing?
+      placeholder: Whitemane-Stormstout
+    validations:
+      required: true
+
+  - type: input
+    id: instance
+    attributes:
+      label: Instance and encounter
+      description: Include the difficulty and English instance/encounter name when relevant.
+      placeholder: "Siege of Orgrimmar 10 Heroic, Immerseus"
+
+  - type: input
+    id: encounter
+    attributes:
+      label: Encounter grouping
+      description: For encounter issues, include the encounter ID and name if known and describe where the spells appeared.
+      placeholder: "Spells appeared under MOBS during the boss fight."
+
+  - type: dropdown
+    id: testing
+    attributes:
+      label: Tested with only Instance Spell Collector
+      description: Other addons can alter events, tooltips, maps, frame levels, or collected data. Please reproduce the issue with only the required addons enabled.
+      options:
+        - I got this issue with only Instance Spell Collector enabled
+        - I could only reproduce this issue with other addons enabled
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Lua Error
+      description: |
+        Paste the complete error and stack trace. If no errors are visible, enable them with `/console scriptErrors 1` or install both BugSack and BugGrabber.
+      render: Text
+    validations:
+      required: false
+
+  - type: textarea
+    attributes:
+      label: Reproduction Steps
+      description: Please list the exact steps required to reproduce the problem.
+      placeholder: |
+        1. Enter '...'
+        2. Select '...'
+        3. Trigger '...'
+        4. See error
+    validations:
+      required: true
+
+  - type: input
+    attributes:
+      label: Last Good Version
+      description: Was it working in a previous version? If yes, which was the last good one?
+      placeholder: "Instance Spell Collector r20 / commit ..."
+    validations:
+      required: false
+
+  - type: textarea
+    attributes:
+      label: Screenshots
+      description: If applicable, attach screenshots that help explain the problem.
+      placeholder: Click here to attach screenshots using the editor button in the top right.
+    validations:
+      required: false
+
+  - type: textarea
+    attributes:
+      label: Collector Export or SavedVariables
+      description: Paste the relevant collector export or attach a ZIP of `!InstanceSpellCollector.lua` from `WTF\Account\YOUR_ACCOUNT\SavedVariables\`. Remove anything you consider private first.
+      placeholder: Paste the relevant collector export here.
+      render: Text
+    validations:
+      required: false
